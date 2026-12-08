@@ -1,6 +1,6 @@
 # Woviq
 
-> Woviq is a digital solutions company based in Lahore, Pakistan. Websites. Software. AI.
+> Woviq is a digital solutions company serving businesses worldwide, remote-first. Websites. Software. AI.
 
 We build digital experiences and intelligent business systems that help businesses attract customers, simplify operations and grow.
 
@@ -16,6 +16,8 @@ We build digital experiences and intelligent business systems that help business
 - [Business automation](https://woviqai.com/services/business-automation/): AI & Automation
 
 ## Company
+
+- [Official company LinkedIn](https://www.linkedin.com/company/woviq/)
 
 - [About Woviq](https://woviqai.com/about/)
 - [Discuss your project](https://woviqai.com/contact/)

@@ -57,7 +57,7 @@ const demoReplies = {
 };
 document.querySelectorAll('[data-demo]').forEach(button => button.addEventListener('click', () => {
   const reply = demoReplies[button.dataset.demo];
-  if (!reply) return;
+  if (!Object.prototype.hasOwnProperty.call(demoReplies, button.dataset.demo)) return;
   document.querySelectorAll('[data-demo]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
   document.querySelector('#demo-question').textContent = reply[0];
   document.querySelector('#demo-answer').textContent = reply[1];
@@ -82,20 +82,26 @@ document.querySelectorAll('.enquiry-form').forEach(form => {
   };
   form.addEventListener('focusin', () => { if (!started) { started = true; trackAction('form_start'); } });
   const invalidate = () => { review.hidden = true; sendLink.removeAttribute('href'); status.textContent = ''; };
-  form.addEventListener('input', invalidate);
-  form.addEventListener('change', invalidate);
+  const updateLink = () => {
+    const message = preview.value.trim();
+    if (message) sendLink.href = 'https://wa.me/923015219002?text=' + new URLSearchParams({text: message}).toString().slice(5);
+    else sendLink.removeAttribute('href');
+  };
+  form.addEventListener('input', event => { if (event.target === preview) updateLink(); else invalidate(); });
+  form.addEventListener('change', event => { if (event.target !== preview) invalidate(); });
   form.addEventListener('submit', event => {
     event.preventDefault();
     const required = [...form.querySelectorAll('[required]')];
     required.forEach(field => field.setCustomValidity(field.value.trim() ? '' : 'Please complete this field.'));
     if (!form.reportValidity()) return;
     const message = makeMessage();
-    preview.textContent = message;
-    sendLink.href = 'https://wa.me/923015219002?text=' + encodeURIComponent(message);
+    preview.value = message;
+    updateLink();
     review.hidden = false;
     status.textContent = 'Your message is ready. Review it below, then open WhatsApp to send it.';
     review.focus({preventScroll:true});
   });
   form.querySelectorAll('[required]').forEach(field => field.addEventListener('input', () => field.setCustomValidity('')));
-  sendLink.addEventListener('click', () => { trackAction('whatsapp_click'); status.textContent = 'WhatsApp will open with your draft. Your enquiry reaches us only after you press Send there.'; });
+  form.hidden = false;
+  sendLink.addEventListener('click', event => { if (!sendLink.hasAttribute('href')) { event.preventDefault(); return; } trackAction('whatsapp_click'); status.textContent = 'WhatsApp will open with your draft. Your enquiry reaches us only after you press Send there.'; });
 });

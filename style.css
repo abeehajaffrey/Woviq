@@ -27,3 +27,6 @@
   .about-band .team-page .portrait h3{font-size:19px}
   .about-band .team-page .portrait p{font-size:11.5px;line-height:1.55}
 }
+
+/* Maintenance: only the editable enquiry review field. */
+.review-message textarea{display:block;width:100%;min-width:0;resize:vertical;border:1px solid #61718c;border-radius:7px;background:#0a1220;color:#d9e5fa;padding:11px 13px;font-size:12px;line-height:1.6;margin:13px 0}
